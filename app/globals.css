@@ -1,26 +1,108 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 100%;
+    --foreground: 214 59% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 214 59% 11%;
+
+    --primary: 217 80% 34%; /* #11489E brand */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 216 33% 96%; /* surface */
+    --secondary-foreground: 214 59% 11%;
+
+    --muted: 216 33% 96%;
+    --muted-foreground: 218 19% 44%; /* #5A6B85 */
+
+    --accent: 217 73% 95%; /* brand-50 */
+    --accent-foreground: 217 80% 34%;
+
+    --destructive: 352 70% 50%; /* #D7263D */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 216 27% 93%; /* #E9EDF3 */
+    --input: 216 27% 90%;
+    --ring: 217 80% 34%;
+
+    --radius: 0.9rem;
+  }
+
+  .dark {
+    --background: 214 59% 11%;
+    --foreground: 210 30% 96%;
+    --card: 215 52% 14%;
+    --card-foreground: 210 30% 96%;
+    --primary: 214 75% 60%;
+    --primary-foreground: 214 59% 11%;
+    --secondary: 215 40% 18%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 215 40% 18%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 215 40% 20%;
+    --accent-foreground: 210 30% 96%;
+    --destructive: 352 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 35% 22%;
+    --input: 215 35% 22%;
+    --ring: 214 75% 60%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    @apply bg-brand text-white;
+  }
+}
+
+@layer components {
+  /* Полосатый плейсхолдер под реальные фото службы */
+  .ph {
+    background: repeating-linear-gradient(
+      135deg,
+      #dce3ec,
+      #dce3ec 11px,
+      #e6ecf4 11px,
+      #e6ecf4 22px
+    );
+  }
+
+  /* Rich-text из CMS (body новости) — восстанавливаем стили после preflight. */
+  .article-content > * + * {
+    margin-top: 0.9em;
+  }
+  .article-content h2 {
+    @apply font-display text-[22px] font-extrabold leading-snug text-ink;
+  }
+  .article-content h3 {
+    @apply font-display text-[18px] font-bold leading-snug text-ink;
+  }
+  .article-content ul {
+    list-style: disc;
+    padding-left: 1.4em;
+  }
+  .article-content ol {
+    list-style: decimal;
+    padding-left: 1.4em;
+  }
+  .article-content blockquote {
+    @apply border-l-[3px] border-line pl-4 text-ink2;
+  }
+  .article-content a {
+    @apply font-medium text-brand underline underline-offset-2;
+  }
+  .article-content img {
+    @apply my-2 rounded-xl;
+  }
 }
