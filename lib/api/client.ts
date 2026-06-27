@@ -41,7 +41,12 @@ export async function apiFetch<T>(path: string, opts: FetchOptions = {}): Promis
     );
   }
 
-  const url = new URL(env.apiBaseUrl + path);
+  let prefix = "";
+  if (opts.locale) {
+    prefix = `/${LANG_TAG[opts.locale]}`;
+  }
+  
+  const url = new URL(env.apiBaseUrl + prefix + path);
   if (opts.params) {
     for (const [k, v] of Object.entries(opts.params)) {
       if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, String(v));
@@ -49,7 +54,6 @@ export async function apiFetch<T>(path: string, opts: FetchOptions = {}): Promis
   }
 
   const headers: Record<string, string> = { Accept: "application/json" };
-  if (opts.locale) headers["Accept-Language"] = LANG_TAG[opts.locale];
   if (opts.body !== undefined) headers["Content-Type"] = "application/json";
   // Бэкенд закрыт токеном — шлём его серверно (Next SSR/ISR).
   const token = opts.token ?? env.apiToken;
